@@ -1,0 +1,7 @@
+IKEv2: reject SA payloads with a bad Last Substruc field
+
+In a proposal, Last Substruc is 0 (last) or 2 (more); in a transform,
+it is 0 (last) or 3 (more).  West sends bad values; east should reject
+the IKE_SA_INIT request with INVALID_SYNTAX.
+
+See github/3248.

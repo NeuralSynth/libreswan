@@ -471,6 +471,7 @@ kvmplutotest	impair-14-ike-responder-spi-0-ikev1	good
 kvmplutotest	impair-14-ike-responder-spi-0-ikev2	good
 
 kvmplutotest	impair-20-ikev2-rekey-sa-protoid	good
+kvmplutotest	impair-21-ikev2-last-substruc		good	github/3248
 kvmplutotest	impair-30-ikev1-ip-as-fqdn		good
 kvmplutotest	impair-31-ikev1-quick-id		good
 kvmplutotest	impair-40-ikev1-delete-child		good

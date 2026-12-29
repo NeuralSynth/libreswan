@@ -1,0 +1,165 @@
+/testing/guestbin/swan-prep --nokeys
+Initializing NSS database
+west #
+ ipsec start
+Redirecting to: [initsystem]
+west #
+ ../../guestbin/wait-until-pluto-started
+west #
+ echo "initdone"
+initdone
+west #
+ # valid Last Substruc; should work
+west #
+ ipsec whack --impair none
+west #
+ ../../guestbin/libreswan-up-down.sh west --up -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #1: initiating IKEv2 connection to 192.1.2.23 using UDP
+"west" #1: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #1: processed IKE_SA_INIT response from 192.1.2.23:UDP/500 {cipher=AES_CBC_128 integ=HMAC_SHA1_96 prf=HMAC_SHA1 ke=MODP2048}, initiating IKE_AUTH
+"west" #1: sent IKE_AUTH request to 192.1.2.23:UDP/500 with shared-key-mac and FQDN '@west'; Child SA #2 {ESP <0xESPESP} [192.0.1.0/24===192.0.2.0/24]
+"west" #1: processing IKE_AUTH response from 192.1.2.23:UDP/500 containing SK{IDr,AUTH,SA,TSi,TSr}
+"west" #1: initiator established IKE SA; authenticated peer using authby=secret and FQDN '@east'
+"west" #2: initiator established Child SA using #1; IPsec tunnel [192.0.1.0/24===192.0.2.0/24] {ESP/ESN=>0xESPESP <0xESPESP xfrm=AES_CBC_128-HMAC_SHA1_96 DPD=passive}
+up
+"west": initiating delete of connection's IKE SA #1 (and Child SA #2)
+"west" #1: sent INFORMATIONAL request to delete IKE SA
+"west" #2: ESP traffic information: in=84B out=84B
+"west" #1: deleting IKE SA (established IKE SA)
+west #
+ # proposal: unknown value
+west #
+ ipsec whack --impair none
+west #
+ ipsec whack --impair revival
+west #
+ ipsec whack --impair emitting
+west #
+ ipsec whack --impair v2_proposal_last_substruc:1
+west #
+ ../../guestbin/libreswan-up-down.sh west --down -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #3: initiating IKEv2 connection to 192.1.2.23 using UDP
+IMPAIR: "west" #3: changing proposal substructure Last Substruc from 2 to 1
+IMPAIR: "west" #3: changing proposal substructure Last Substruc from 0 to 1
+"west" #3: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #3: ignoring IKE_SA_INIT response containing INVALID_SYNTAX notification (Message ID 0; message payloads N, missing SA,KE,Ni)
+"west" #3: IKE_SA_INIT_I: 3 second timeout exceeded after 0 retransmits.  No response (or no acceptable response) to our first IKEv2 message
+"west" #3: connection is supposed to remain up; revival attempt 1 scheduled in 0 seconds
+IMPAIR: "west" #3: revival: skip scheduling CONNECTION_REVIVAL event in 0 seconds
+"west" #3: deleting IKE SA (sent IKE_SA_INIT request)
+west #
+ # proposal: first proposal claims to be the last
+west #
+ ipsec whack --impair none
+west #
+ ipsec whack --impair revival
+west #
+ ipsec whack --impair emitting
+west #
+ ipsec whack --impair v2_proposal_last_substruc:0
+west #
+ ../../guestbin/libreswan-up-down.sh west --down -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #4: initiating IKEv2 connection to 192.1.2.23 using UDP
+IMPAIR: "west" #4: changing proposal substructure Last Substruc from 2 to 0
+IMPAIR: "west" #4: changing proposal substructure Last Substruc from 0 to 0
+"west" #4: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #4: ignoring IKE_SA_INIT response containing INVALID_SYNTAX notification (Message ID 0; message payloads N, missing SA,KE,Ni)
+"west" #4: IKE_SA_INIT_I: 3 second timeout exceeded after 0 retransmits.  No response (or no acceptable response) to our first IKEv2 message
+"west" #4: connection is supposed to remain up; revival attempt 1 scheduled in 0 seconds
+IMPAIR: "west" #4: revival: skip scheduling CONNECTION_REVIVAL event in 0 seconds
+"west" #4: deleting IKE SA (sent IKE_SA_INIT request)
+west #
+ # transform: unknown value
+west #
+ ipsec whack --impair none
+west #
+ ipsec whack --impair revival
+west #
+ ipsec whack --impair emitting
+west #
+ ipsec whack --impair v2_transform_last_substruc:1
+west #
+ ../../guestbin/libreswan-up-down.sh west --down -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #5: initiating IKEv2 connection to 192.1.2.23 using UDP
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 0 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 3 to 1
+IMPAIR: "west" #5: changing transform substructure Last Substruc from 0 to 1
+"west" #5: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #5: ignoring IKE_SA_INIT response containing INVALID_SYNTAX notification (Message ID 0; message payloads N, missing SA,KE,Ni)
+"west" #5: IKE_SA_INIT_I: 3 second timeout exceeded after 0 retransmits.  No response (or no acceptable response) to our first IKEv2 message
+"west" #5: connection is supposed to remain up; revival attempt 1 scheduled in 0 seconds
+IMPAIR: "west" #5: revival: skip scheduling CONNECTION_REVIVAL event in 0 seconds
+"west" #5: deleting IKE SA (sent IKE_SA_INIT request)
+west #
+ # transform: first transform claims to be the last
+west #
+ ipsec whack --impair none
+west #
+ ipsec whack --impair revival
+west #
+ ipsec whack --impair emitting
+west #
+ ipsec whack --impair v2_transform_last_substruc:0
+west #
+ ../../guestbin/libreswan-up-down.sh west --down -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #6: initiating IKEv2 connection to 192.1.2.23 using UDP
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 0 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 3 to 0
+IMPAIR: "west" #6: changing transform substructure Last Substruc from 0 to 0
+"west" #6: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #6: ignoring IKE_SA_INIT response containing INVALID_SYNTAX notification (Message ID 0; message payloads N, missing SA,KE,Ni)
+"west" #6: IKE_SA_INIT_I: 3 second timeout exceeded after 0 retransmits.  No response (or no acceptable response) to our first IKEv2 message
+"west" #6: connection is supposed to remain up; revival attempt 1 scheduled in 0 seconds
+IMPAIR: "west" #6: revival: skip scheduling CONNECTION_REVIVAL event in 0 seconds
+"west" #6: deleting IKE SA (sent IKE_SA_INIT request)
+west #
+ # transform: last transform claims there are more
+west #
+ ipsec whack --impair none
+west #
+ ipsec whack --impair revival
+west #
+ ipsec whack --impair emitting
+west #
+ ipsec whack --impair v2_transform_last_substruc:3
+west #
+ ../../guestbin/libreswan-up-down.sh west --down -I 192.0.1.254 192.0.2.254
+"west": added oriented IKEv2 permanent connection
+"west" #7: initiating IKEv2 connection to 192.1.2.23 using UDP
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 0 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 3 to 3
+IMPAIR: "west" #7: changing transform substructure Last Substruc from 0 to 3
+"west" #7: sent IKE_SA_INIT request to 192.1.2.23:UDP/500
+"west" #7: ignoring IKE_SA_INIT response containing INVALID_SYNTAX notification (Message ID 0; message payloads N, missing SA,KE,Ni)
+"west" #7: IKE_SA_INIT_I: 3 second timeout exceeded after 0 retransmits.  No response (or no acceptable response) to our first IKEv2 message
+"west" #7: connection is supposed to remain up; revival attempt 1 scheduled in 0 seconds
+IMPAIR: "west" #7: revival: skip scheduling CONNECTION_REVIVAL event in 0 seconds
+"west" #7: deleting IKE SA (sent IKE_SA_INIT request)
+west #
+ echo done
+done
+west #
+ # east should explain why each was rejected
+west #
+ grep -v '^|' /tmp/pluto.log | grep -e 'proposal [0-9].*Last Substruc' -e 'followed by more data'
+west #

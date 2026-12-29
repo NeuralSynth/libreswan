@@ -1,0 +1,23 @@
+/testing/guestbin/swan-prep --nokeys
+Initializing NSS database
+east #
+ ipsec start
+Redirecting to: [initsystem]
+east #
+ ../../guestbin/wait-until-pluto-started
+east #
+ ipsec add east
+"east": added oriented IKEv2 permanent connection
+east #
+ echo "initdone"
+initdone
+east #
+ # east should explain why each was rejected
+east #
+ grep -v '^|' /tmp/pluto.log | grep -e 'proposal [0-9].*Last Substruc' -e 'followed by more data'
+"east" #3: proposal 1 has invalid Last Substruc 1
+"east" #4: proposal 1 is marked last but is followed by more data
+"east" #5: remote proposal 1 transform 0 has Last Substruc 1, expected 3
+"east" #6: remote proposal 1 transform 0 has Last Substruc 0, expected 3
+"east" #7: remote proposal 1 transform 3 has Last Substruc 3, expected 0
+east #
