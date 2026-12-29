@@ -221,6 +221,8 @@ struct impair {
 	struct impair_unsigned v2_delete_protoid;
 	struct impair_unsigned v2n_rekey_sa_protoid;
 	struct impair_unsigned v2_proposal_protoid;
+	struct impair_unsigned v2_proposal_last_substruc;
+	struct impair_unsigned v2_transform_last_substruc;
 
 	struct impair_unsigned helper_thread_delay;
 

@@ -1420,6 +1420,13 @@ static bool emit_transform_header(struct pbs_out *proposal_pbs,
 		.isat_transid = transform_id,
 		.isat_lt = is_last_transform ? v2_TRANSFORM_LAST : v2_TRANSFORM_NON_LAST,
 	};
+	if (impair.v2_transform_last_substruc.enabled) {
+		unsigned lt = impair.v2_transform_last_substruc.value;
+		llog(IMPAIR_STREAM, proposal_pbs->logger,
+		     "changing transform substructure Last Substruc from %u to %u",
+		     trans.isat_lt, lt);
+		trans.isat_lt = lt;
+	}
 	if (!pbs_out_struct(proposal_pbs, trans, &ikev2_trans_desc, transform_pbs)) {
 		/* already logged */
 		return false; /*fatal*/
@@ -1722,6 +1729,13 @@ static bool emit_proposal(struct pbs_out *sa_pbs,
 		.isap_spisize = local_spi.len,
 		.isap_numtrans = numtrans,
 	};
+	if (impair.v2_proposal_last_substruc.enabled) {
+		unsigned lp = impair.v2_proposal_last_substruc.value;
+		llog(IMPAIR_STREAM, sa_pbs->logger,
+		     "changing proposal substructure Last Substruc from %u to %u",
+		     prop.isap_lp, lp);
+		prop.isap_lp = lp;
+	}
 
 	struct pbs_out proposal_pbs;
 	if (!pbs_out_struct(sa_pbs, prop, &ikev2_prop_desc, &proposal_pbs)) {

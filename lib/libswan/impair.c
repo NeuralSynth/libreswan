@@ -409,6 +409,8 @@ struct impairment impairments[] = {
 	U(v2_delete_protoid, "corrupt the IKEv2 Delete protocol ID"),
 	U(v2n_rekey_sa_protoid, "corrupt the IKEv2 REKEY CHILD notify protocol ID"),
 	U(v2_proposal_protoid, "corrupt the IKEv2 proposal substructure protocol ID"),
+	U(v2_proposal_last_substruc, "set Last Substruc in all IKEv2 proposal substructures to <unsigned>; requires emitting"),
+	U(v2_transform_last_substruc, "set Last Substruc in all IKEv2 transform substructures to <unsigned>; requires emitting"),
 
 	U(helper_thread_delay, "pause <unsigned> seconds before starting each helper thread job; 0 will MS warp the delay"),
 

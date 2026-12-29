@@ -776,7 +776,8 @@ static void update_last_substructure(struct pbs_out *outs,
 	PASSERT(outs->logger, fp->size == 1);
 	PEXPECT(outs->logger, outs->desc->nsst != 0);
 	uint8_t n = *inp;
-	PEXPECT(outs->logger, n == 0 || n == outs->desc->nsst);
+	PEXPECT(outs->logger, (impair.emitting ||
+			       n == 0 || n == outs->desc->nsst));
 	*cur = n;
 	/*
 	 * Since there's a previous substructure, it can no longer be
@@ -798,7 +799,8 @@ static void update_last_substructure(struct pbs_out *outs,
 		     str_enum_long(outs->last_substructure.fp->desc,
 				   outs->desc->nsst, &nsstb),
 		     outs->desc->nsst);
-		PEXPECT(outs->logger, outs->last_substructure.loc[0] == outs->desc->nsst);
+		PEXPECT(outs->logger, (impair.emitting ||
+				       outs->last_substructure.loc[0] == outs->desc->nsst));
 	}
 	/*
 	 * Now save the location of this Last Substructure.
@@ -814,7 +816,8 @@ static void close_last_substructure(struct pbs_out *pbs)
 		     pbs->last_substructure.sd->name,
 		     pbs->last_substructure.fp->name);
 		PEXPECT(pbs->logger, pbs->desc->nsst != 0);
-		PEXPECT(pbs->logger, pbs->last_substructure.loc[0] == 0);
+		PEXPECT(pbs->logger, (impair.emitting ||
+				      pbs->last_substructure.loc[0] == 0));
 #if 0
 	} else {
 		/* XXX: too strong, rejects empty? */
