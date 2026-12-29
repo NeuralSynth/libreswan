@@ -580,6 +580,17 @@ static int process_transforms(struct pbs_in *prop_pbs, struct jambuf *remote_jam
 			return -v2N_INVALID_SYNTAX; /* fatal */
 		}
 
+		unsigned expected_lt = (remote_transform_nr + 1 == num_remote_transforms
+					? v2_TRANSFORM_LAST : v2_TRANSFORM_NON_LAST);
+
+		if (remote_trans.isat_lt != expected_lt) {
+			vlog("remote proposal %u transform %u has Last Substruc %u, expected %u",
+			     remote_propnum, remote_transform_nr,
+			     remote_trans.isat_lt, expected_lt);
+			jam_string(remote_jam_buf, "[invalid-last-substruc]");
+			return -v2N_INVALID_SYNTAX; /* fatal */
+		}
+
 		/* ignore unknown transform types. */
 		if (remote_trans.isat_type == 0) {
 			return -v2N_INVALID_SYNTAX; /* fatal */
@@ -785,6 +796,13 @@ static int process_transforms(struct pbs_in *prop_pbs, struct jambuf *remote_jam
 				break;
 			}
 		}
+	}
+
+	if (pbs_left(prop_pbs) != 0) {
+		vlog("remote proposal %u has data after its last transform",
+		     remote_propnum);
+		jam_string(remote_jam_buf, "[trailing-data]");
+		return -v2N_INVALID_SYNTAX; /* fatal */
 	}
 
 	/*
@@ -1075,6 +1093,22 @@ static int ikev2_process_proposals(struct pbs_in *sa_payload,
 		jam(remote_jam_buf, "%d:", remote_proposal.isap_propnum);
 		jam_protoid(remote_jam_buf, remote_proposal.isap_protoid);
 		jam_string(remote_jam_buf, ":");
+
+		if (remote_proposal.isap_lp != v2_PROPOSAL_LAST &&
+		    remote_proposal.isap_lp != v2_PROPOSAL_NON_LAST) {
+			vlog("proposal %u has invalid Last Substruc %u",
+			     remote_proposal.isap_propnum, remote_proposal.isap_lp);
+			jam_string(remote_jam_buf, "[invalid-last-substruc]");
+			return -v2N_INVALID_SYNTAX; /* fatal */
+		}
+
+		if (remote_proposal.isap_lp == v2_PROPOSAL_LAST &&
+		    pbs_left(sa_payload) != 0) {
+			vlog("proposal %u is marked last but is followed by more data",
+			     remote_proposal.isap_propnum);
+			jam_string(remote_jam_buf, "[trailing-data]");
+			return -v2N_INVALID_SYNTAX; /* fatal */
+		}
 
 		/*
 		 * Validate the Last Substruc and Proposal Num.
